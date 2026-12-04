@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNO: NO MERCY v2.0 — Edisi Flip // by farganteng</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@600;700&family=Syne:wght@800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #09090b;
+            --dot: #22222a;
+            --surface: #131318;
+            --surface-2: #1b1b22;
+            --ink: #f8fafc;
+            --muted: #94a3b8;
+            --border: #2e2e3a;
+            --acid: #d9ff00;
+            --red: #ff1e56;
+            --blue: #00e5ff;
+            --purple: #b537f2;
+            --orange: #ff7b00;
+            --accent: var(--acid);
+            --accent-ink: #09090b;
+        }
+
+        body.dark-side {
+            --bg: #06030d;
+            --dot: #261447;
+            --surface: #110924;
+            --surface-2: #1a0e36;
+            --border: #5528a8;
+            --accent: var(--purple);
+            --accent-ink: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--bg);
+            background-image: radial-gradient(var(--dot) 1.5px, transparent 1.5px);
+            background-size: 22px 22px;
+            color: var(--ink);
+            min-height: 100vh;
+            transition: background-color 0.35s ease, color 0.35s ease;
+            overflow-x: hidden;
+        }
+
+        /* Top Ticker Marquee */
+        .ticker-wrap {
+            width: 100%;
+            background: var(--accent);
+            color: var(--accent-ink);
+            border-bottom: 3px solid #000;
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 8px 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        .ticker-move {
+            display: inline-block;
+            animation: ticker 20s linear infinite;
+        }
+
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Container */
+        .page {
+            max-width: 1020px;
+            margin: 0 auto;
+            padding: 20px 18px 80px;
+        }
+
+        /* Brutalist Topbar */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            background: var(--surface);
+            border: 2.5px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 16px;
+            box-shadow: 5px 5px 0px #000;
+            margin-bottom: 30px;
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-stamp {
+            background: var(--red);
+            color: #fff;
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 14px;
+            padding: 5px 10px;
+            border: 2px solid #000;
+            border-radius: 6px;
+            box-shadow: 3px 3px 0px #000;
+            transform: rotate(-3deg);
+        }
+
+        .logo-text {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 17px;
+            letter-spacing: -0.5px;
+        }
+
+        .side-switch {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--surface-2);
+            border: 2px solid var(--accent);
+            color: var(--ink);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 8px 13px;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 3px 3px 0px #000;
+            transition: transform 0.1s, box-shadow 0.1s;
+        }
+
+        .side-switch:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px #000;
+        }
+
+        .switch-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 8px var(--accent);
+        }
+
+        /* Hero Grid */
+        .hero-layout {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .tag-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 5px 10px;
+            border-radius: 6px;
+            border: 2px solid #000;
+            box-shadow: 3px 3px 0px #000;
+        }
+
+        .tag-ver {
+            background: var(--accent);
+            color: var(--accent-ink);
+        }
+
+        .tag-boss {
+            background: var(--surface-2);
+            color: var(--ink);
+            border-color: var(--border);
+        }
+
+        h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(44px, 8.5vw, 76px);
+            font-weight: 800;
+            line-height: 0.94;
+            letter-spacing: -2.5px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        h1 span.stroke {
+            color: transparent;
+            -webkit-text-stroke: 2px var(--ink);
+        }
+
+        .lead {
+            font-size: 15.5px;
+            color: var(--muted);
+            line-height: 1.6;
+            margin-bottom: 26px;
+            max-width: 480px;
+        }
+
+        .lead strong {
+            color: var(--ink);
+        }
+
+        /* CTA Buttons */
+        .action-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .btn-dl {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--accent);
+            color: var(--accent-ink);
+            text-decoration: none;
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 16px;
+            padding: 16px 26px;
+            border: 2.5px solid #000;
+            border-radius: 10px;
+            box-shadow: 6px 6px 0px #000;
+            transition: transform 0.12s, box-shadow 0.12s, background-color 0.35s;
+        }
+
+        .btn-dl:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 8px 8px 0px #000;
+        }
+
+        .btn-dl:active {
+            transform: translate(4px, 4px);
+            box-shadow: 2px 2px 0px #000;
+        }
+
+        .btn-dl code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 800;
+            background: rgba(0, 0, 0, 0.18);
+            padding: 3px 8px;
+            border-radius: 5px;
+        }
+
+        .btn-share {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--surface);
+            color: var(--ink);
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 800;
+            font-size: 13.5px;
+            padding: 16px 20px;
+            border: 2.5px solid var(--border);
+            border-radius: 10px;
+            box-shadow: 6px 6px 0px #000;
+            cursor: pointer;
+            transition: transform 0.12s, box-shadow 0.12s, border-color 0.2s;
+        }
+
+        .btn-share:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 8px 8px 0px #000;
+            border-color: var(--ink);
+        }
+
+        .btn-share:active {
+            transform: translate(4px, 4px);
+            box-shadow: 2px 2px 0px #000;
+        }
+
+        .specs-mono {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        /* Interactive Arcade Deck Box */
+        .deck-box {
+            background: var(--surface);
+            border: 2.5px solid var(--border);
+            border-radius: 14px;
+            padding: 18px;
+            box-shadow: 8px 8px 0px #000;
+        }
+
+        .deck-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--muted);
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed var(--border);
+        }
+
+        .win-dots {
+            display: flex;
+            gap: 6px;
+        }
+        .win-dots span {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            border: 1.5px solid #000;
+        }
+        .d-r { background: #ff5f56; }
+        .d-y { background: #ffbd2e; }
+        .d-g { background: #27c93f; }
+
+        .cards-fan {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .play-card {
+            border: 2.5px solid #000;
+            border-radius: 12px;
+            padding: 14px 12px;
+            box-shadow: 4px 4px 0px #000;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 116px;
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+            user-select: none;
+        }
+
+        .play-card:hover {
+            transform: translateY(-5px) rotate(-2deg);
+        }
+
+        .play-card .c-top {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.5px;
+            font-weight: 800;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .play-card .c-main {
+            font-family: 'Syne', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin: 8px 0 4px;
+        }
+
+        .play-card .c-sub {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            font-weight: 800;
+            opacity: 0.9;
+        }
+
+        .c-red { background: var(--red); color: #fff; }
+        .c-blue { background: var(--blue); color: #050505; }
+        .c-acid { background: var(--acid); color: #050505; }
+        .c-white { background: #f8fafc; color: #050505; }
+
+        body.dark-side .c-red { background: #4c1d95; color: #f3e8ff; border-color: #c084fc; }
+        body.dark-side .c-blue { background: #1e1b4b; color: #818cf8; border-color: #818cf8; }
+        body.dark-side .c-acid { background: #450a1a; color: #facc15; border-color: #facc15; }
+        body.dark-side .c-white { background: #042f2e; color: #2dd4bf; border-color: #2dd4bf; }
+
+        .deck-footer {
+            margin-top: 14px;
+            background: var(--surface-2);
+            border: 1.5px solid var(--border);
+            border-radius: 6px;
+            padding: 7px;
+            text-align: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--accent);
+            cursor: pointer;
+        }
+
+        /* Patch Notes */
+        .patch-section {
+            margin-top: 48px;
+        }
+
+        .patch-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .patch-head h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: 22px;
+        }
+
+        .patch-head span {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .patch-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .patch-item {
+            background: var(--surface);
+            border: 2.5px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: 5px 5px 0px #000;
+            transition: transform 0.15s;
+        }
+
+        .patch-item:hover {
+            transform: translate(-2px, -2px);
+        }
+
+        .patch-code {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            background: var(--surface-2);
+            border: 1.5px solid var(--border);
+            color: var(--accent);
+        }
+
+        .patch-item h3 {
+            font-size: 17px;
+            margin-bottom: 6px;
+        }
+
+        .patch-item p {
+            font-size: 13.5px;
+            color: var(--muted);
+            line-height: 1.55;
+        }
+
+        /* Boss & Squad Credits Banner */
+        .credits-card {
+            margin-top: 32px;
+            background: var(--surface);
+            border: 2.5px solid var(--accent);
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 6px 6px 0px #000;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .boss-block {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .crown-badge {
+            width: 46px;
+            height: 46px;
+            background: var(--accent);
+            color: var(--accent-ink);
+            border: 2.5px solid #000;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 20px;
+            box-shadow: 3px 3px 0px #000;
+        }
+
+        .boss-info .role {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--accent);
+            letter-spacing: 0.8px;
+        }
+
+        .boss-info .name {
+            font-family: 'Syne', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            font-style: italic;
+            letter-spacing: -0.5px;
+        }
+
+        .minions-box {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+        }
+
+        .minion-label {
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        .minion-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .m-tag {
+            background: var(--surface-2);
+            border: 1.5px solid var(--border);
+            color: var(--ink);
+            font-weight: 800;
+            padding: 5px 10px;
+            border-radius: 6px;
+            box-shadow: 2px 2px 0px #000;
+        }
+
+        /* Install Bar */
+        .note-bar {
+            margin-top: 18px;
+            background: var(--surface);
+            border: 2px dashed var(--border);
+            border-radius: 10px;
+            padding: 14px 18px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.55;
+        }
+
+        .note-bar strong {
+            color: var(--ink);
+        }
+
+        @media (max-width: 780px) {
+            .hero-layout {
+                grid-template-columns: 1fr;
+            }
+            .patch-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Running Ticker -->
+    <div class="ticker-wrap">
+        <div class="ticker-move">
+            BOS: FARGANTENG /// PATCH v2.0.0 EDISI FLIP /// SISI TERANG & SISI GELAP /// PENALTI +6 & +10 /// POWERED BY GOOGLE AI STUDIO & GEMINI /// &nbsp;&nbsp;&nbsp;
+            BOS: FARGANTENG /// PATCH v2.0.0 EDISI FLIP /// SISI TERANG & SISI GELAP /// PENALTI +6 & +10 /// POWERED BY GOOGLE AI STUDIO & GEMINI /// &nbsp;&nbsp;&nbsp;
+        </div>
+    </div>
+
+    <div class="page">
+        <!-- Topbar -->
+        <header class="topbar">
+            <div class="logo-box">
+                <div class="logo-stamp">UNO</div>
+                <div class="logo-text">NO MERCY</div>
+            </div>
+
+            <button type="button" class="side-switch" onclick="flipWorld()">
+                <span class="switch-dot"></span>
+                <span id="modeBadge">SISI TERANG</span>
+            </button>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero-layout">
+            <div>
+                <div class="tag-row">
+                    <span class="tag-pill tag-ver">BUILD v2.0.0</span>
+                    <span class="tag-pill tag-boss">BOS: <em>farganteng</em></span>
+                </div>
+                <h1>SHOW 'EM<br><span class="stroke">NO MERCY.</span></h1>
+                <p class="lead">
+                    Edisi Flip 168 kartu tanpa ampun. Balik dek ke <strong>Sisi Gelap</strong>, tumpuk kartu penalti sampai +10, atau mabar lewat hotspot tanpa kuota.
+                </p>
+
+                <div class="action-bar">
+                    <a href="https://github.com/farihfadd-ux/uno-no-mercy/releases/download/v2.0.0/No.Mercy.apk" class="btn-dl">
+                        <span>DOWNLOAD APK</span>
+                        <code>v2.0.0</code>
+                    </a>
+
+                    <button type="button" class="btn-share" onclick="sharePage()">
+                        <span id="shareLabel">SHARE WEB</span>
+                    </button>
+                </div>
+
+                <div class="specs-mono">
+                    <span>[✓] ANDROID 7.0+</span>
+                    <span>[✓] NO ADS</span>
+                    <span>[✓] BAHASA INDONESIA</span>
+                </div>
+            </div>
+
+            <!-- Interactive Card Deck -->
+            <div class="deck-box">
+                <div class="deck-header">
+                    <div class="win-dots">
+                        <span class="d-r"></span>
+                        <span class="d-y"></span>
+                        <span class="d-g"></span>
+                    </div>
+                    <span id="deckState">LIGHT_SIDE.DECK</span>
+                </div>
+
+                <div class="cards-fan" onclick="flipWorld()">
+                    <div class="play-card c-red">
+                        <div class="c-top"><span>DRAW</span><span>01</span></div>
+                        <div class="c-main" id="c1Val">+4</div>
+                        <div class="c-sub" id="c1Sub">TUMPUK KARTU</div>
+                    </div>
+
+                    <div class="play-card c-blue">
+                        <div class="c-top"><span>PENALTY</span><span>02</span></div>
+                        <div class="c-main" id="c2Val">+2</div>
+                        <div class="c-sub" id="c2Sub">AMBIL KARTU</div>
+                    </div>
+
+                    <div class="play-card c-acid">
+                        <div class="c-top"><span>ACTION</span><span>03</span></div>
+                        <div class="c-main" id="c3Val">FLIP ⇄</di
