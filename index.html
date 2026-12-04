@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNO: NO MERCY v2.0 — Edisi Flip</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0c0c0e;
+            --surface: #16161a;
+            --ink: #f4f4f6;
+            --muted: #94949e;
+            --border: #2e2e36;
+            --acid: #e2ff3b;
+            --red: #ff2a55;
+            --blue: #00d2ff;
+            --purple: #b84dff;
+            --shadow: #000000;
+            --accent-active: var(--acid);
+            --accent-ink: #0c0c0e;
+        }
+
+        body.dark-side {
+            --bg: #07040d;
+            --surface: #130b21;
+            --border: #482880;
+            --accent-active: var(--purple);
+            --accent-ink: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            min-height: 100vh;
+            transition: background-color 0.35s ease, color 0.35s ease;
+            overflow-x: hidden;
+        }
+
+        /* Top Ticker Marquee */
+        .ticker-wrap {
+            width: 100%;
+            background: var(--accent-active);
+            color: var(--accent-ink);
+            border-bottom: 2px solid #000;
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 7px 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        .ticker-move {
+            display: inline-block;
+            animation: ticker 22s linear infinite;
+        }
+
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Layout Container */
+        .page {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 20px 18px 72px;
+        }
+
+        /* Brutalist Topbar */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--border);
+            margin-bottom: 28px;
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-stamp {
+            background: var(--red);
+            color: #fff;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 800;
+            font-size: 13px;
+            padding: 5px 10px;
+            border: 2px solid #fff;
+            box-shadow: 3px 3px 0px #000;
+            transform: rotate(-2deg);
+        }
+
+        .logo-text {
+            font-weight: 700;
+            font-size: 16px;
+            letter-spacing: -0.4px;
+        }
+
+        /* Tactile Mode Switch */
+        .side-switch {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--surface);
+            border: 2px solid var(--border);
+            color: var(--ink);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 7px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            box-shadow: 3px 3px 0px #000;
+            transition: transform 0.1s, box-shadow 0.1s;
+        }
+
+        .side-switch:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px #000;
+        }
+
+        .switch-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 2px;
+            background: var(--accent-active);
+        }
+
+        /* Asymmetric Hero Grid */
+        .hero-layout {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .tag-line {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--accent-active);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1.5px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 4px;
+            margin-bottom: 14px;
+        }
+
+        h1 {
+            font-size: clamp(44px, 8vw, 74px);
+            font-weight: 700;
+            line-height: 0.96;
+            letter-spacing: -2.5px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        h1 span.outline {
+            color: transparent;
+            -webkit-text-stroke: 1.8px var(--ink);
+        }
+
+        .lead {
+            font-size: 15.5px;
+            color: var(--muted);
+            line-height: 1.55;
+            margin-bottom: 26px;
+            max-width: 470px;
+        }
+
+        /* Hard-Edge CTA Buttons */
+        .action-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .btn-dl {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--accent-active);
+            color: var(--accent-ink);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            padding: 15px 24px;
+            border: 2px solid #000;
+            border-radius: 8px;
+            box-shadow: 5px 5px 0px #000;
+            transition: transform 0.12s, box-shadow 0.12s, background-color 0.35s;
+        }
+
+        .btn-dl:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 7px 7px 0px #000;
+        }
+
+        .btn-dl:active {
+            transform: translate(3px, 3px);
+            box-shadow: 2px 2px 0px #000;
+        }
+
+        .btn-dl code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            background: rgba(0, 0, 0, 0.16);
+            padding: 2px 7px;
+            border-radius: 4px;
+        }
+
+        .btn-share {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--surface);
+            color: var(--ink);
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            padding: 15px 20px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            box-shadow: 5px 5px 0px #000;
+            cursor: pointer;
+            transition: transform 0.12s, box-shadow 0.12s;
+        }
+
+        .btn-share:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 7px 7px 0px #000;
+            border-color: var(--ink);
+        }
+
+        .btn-share:active {
+            transform: translate(3px, 3px);
+            box-shadow: 2px 2px 0px #000;
+        }
+
+        .specs-mono {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        /* Interactive Card Stack Box (Right Column) */
+        .deck-box {
+            background: var(--surface);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 6px 6px 0px #000;
+            position: relative;
+        }
+
+        .deck-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--muted);
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 1.5px dashed var(--border);
+        }
+
+        .cards-fan {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .play-card {
+            border: 2px solid #000;
+            border-radius: 10px;
+            padding: 14px 12px;
+            box-shadow: 4px 4px 0px #000;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 112px;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            user-select: none;
+        }
+
+        .play-card:hover {
+            transform: translateY(-4px) rotate(-1.5deg);
+        }
+
+        .play-card .c-top {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 800;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .play-card .c-main {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin: 8px 0 4px;
+        }
+
+        .play-card .c-sub {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            font-weight: 700;
+            opacity: 0.85;
+        }
+
+        /* Light Cards */
+        .c-red { background: var(--red); color: #fff; }
+        .c-blue { background: var(--blue); color: #050505; }
+        .c-acid { background: var(--acid); color: #050505; }
+        .c-white { background: #f4f4f6; color: #050505; }
+
+        /* Dark Side Override for Cards */
+        body.dark-side .c-red { background: #581c87; color: #f3e8ff; border-color: #c084fc; }
+        body.dark-side .c-blue { background: #1e1b4b; color: #818cf8; border-color: #818cf8; }
+        body.dark-side .c-acid { background: #3f0919; color: #fbbf24; border-color: #fbbf24; }
+        body.dark-side .c-white { background: #042f2e; color: #2dd4bf; border-color: #2dd4bf; }
+
+        .deck-footer {
+            margin-top: 14px;
+            text-align: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--accent-active);
+        }
+
+        /* Patch Notes / Changelog Table Style */
+        .patch-section {
+            margin-top: 44px;
+            border-top: 2px solid var(--border);
+            padding-top: 28px;
+        }
+
+        .patch-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 18px;
+        }
+
+        .patch-head h2 {
+            font-size: 22px;
+            letter-spacing: -0.5px;
+        }
+
+        .patch-head span {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .patch-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .patch-item {
+            background: var(--surface);
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 18px;
+            box-shadow: 4px 4px 0px #000;
+        }
+
+        .patch-code {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--accent-active);
+        }
+
+        .patch-item h3 {
+            font-size: 17px;
+            margin-bottom: 6px;
+        }
+
+        .patch-item p {
+            font-size: 13.5px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        /* Install Strip */
+        .note-bar {
+            margin-top: 20px;
+            background: var(--surface);
+            border: 2px dashed var(--border);
+            border-radius: 10px;
+            padding: 14px 18px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.55;
+        }
+
+        .note-bar strong {
+            color: var(--ink);
+        }
+
+        @media (max-width: 780px) {
+            .hero-layout {
+                grid-template-columns: 1fr;
+            }
+            .patch-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Running Ticker -->
+    <div class="ticker-wrap">
+        <div class="ticker-move">
+            PATCH v2.0.0 LIVE /// MODE FLIP SISI TERANG & SISI GELAP /// KARTU PENALTI +6 & +10 /// AI LEBIH SEIMBANG /// ONLINE MABAR & HOTSPOT LOKAL /// BEBAS IKLAN /// &nbsp;&nbsp;&nbsp;
+            PATCH v2.0.0 LIVE /// MODE FLIP SISI TERANG & SISI GELAP /// KARTU PENALTI +6 & +10 /// AI LEBIH SEIMBANG /// ONLINE MABAR & HOTSPOT LOKAL /// BEBAS IKLAN /// &nbsp;&nbsp;&nbsp;
+        </div>
+    </div>
+
+    <div class="page">
+        <!-- Topbar -->
+        <header class="topbar">
+            <div class="logo-box">
+                <div class="logo-stamp">UNO</div>
+                <div class="logo-text">NO MERCY</div>
+            </div>
+
+            <button type="button" class="side-switch" onclick="flipWorld()">
+                <span class="switch-dot"></span>
+                <span id="modeBadge">MODE: SISI TERANG</span>
+            </button>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero-layout">
+            <div>
+                <div class="tag-line">ANDROID BUILD • v2.0.0</div>
+                <h1>SHOW 'EM<br><span class="outline">NO MERCY.</span></h1>
+                <p class="lead">
+                    Edisi Flip 168 kartu tanpa ampun. Balik dek ke <strong>Sisi Gelap</strong>, tumpuk penalti sampai +10, atau mabar lewat hotspot tanpa kuota.
+                </p>
+
+                <div class="action-bar">
+                    <a href="https://github.com/farihfadd-ux/uno-no-mercy/releases/download/v2.0.0/No.Mercy.apk" class="btn-dl">
+                        <span>DOWNLOAD APK</span>
+                        <code>v2.0.0</code>
+                    </a>
+
+                    <button type="button" class="btn-share" onclick="sharePage()">
+                        <span id="shareLabel">SHARE LINK</span>
+                    </button>
+                </div>
+
+                <div class="specs-mono">
+                    <span>[✓] ANDROID 7.0+</span>
+                    <span>[✓] NO ADS</span>
+                    <span>[✓] BAHASA INDONESIA</span>
+                </div>
+            </div>
+
+            <!-- Interactive Card Deck -->
+            <div class="deck-box">
+                <div class="deck-header">
+                    <span>DECK_PREVIEW.EXE</span>
+                    <span id="deckState">LIGHT_SIDE</span>
+                </div>
+
+                <div class="cards-fan" onclick="flipWorld()">
+                    <div class="play-card c-red">
+                        <div class="c-top"><span>DRAW</span><span>01</span></div>
+                        <div class="c-main" id="c1Val">+4</div>
+                        <div class="c-sub" id="c1Sub">TUMPUK KARTU</div>
+                    </div>
+
+                    <div class="play-card c-blue">
+                        <div class="c-top"><span>PENALTY</span><span>02</span></div>
+                        <div class="c-main" id="c2Val">+2</div>
+                        <div class="c-sub" id="c2Sub">AMBIL KARTU</div>
+                    </div>
+
+                    <div class="play-card c-acid">
+                        <div class="c-top"><span>ACTION</span><span>03</span></div>
+                        <div class="c-main" id="c3Val">FLIP ⇄</div>
+                        <div class="c-sub" id="c3Sub">BALIK DEK</div>
+                    </div>
+
+                    <div class="play-card c-white">
+                        <div class="c-top"><span>CONTROL</span><span>04</span></div>
+                        <div class="c-main" id="c4Val">SKIP</div>
+                        <div class="c-sub" id="c4Sub">LEWATI GILIRAN</div>
+                    </div>
+                </div>
+
+                <div class="deck-footer">
+                    [TAP KARTU DI ATAS UNTUK FLIP SISI]
+                </div>
+            </div>
+        </section>
+
+        <!-- Changelog v2.0 -->
+        <section class="patch-section">
+            <div class="patch-head">
+                <h2>WHAT'S NEW IN v2.0</h2>
+                <span>CHANGELOG // ID</span>
+            </div>
+
+            <div class="patch-list">
+                <div class="patch-item">
+                    <div class="patch-code">01 // FLIP MECHANIC</div>
+                    <h3>Sisi Terang & Sisi Gelap</h3>
+                    <p>Kartu FLIP membalik seluruh dek secara 3D ke Sisi Gelap dengan hukuman brutal +6, +10, dan Skip Semua Pemain.</p>
+                </div>
+
+                <div class="patch-item">
+                    <div class="patch-code">02 // FAIR AI</div>
+                    <h3>Santai • Normal • Brutal</h3>
+                    <p>AI kini bermain adil tanpa mengintip kartu pemain, lengkap dengan 3 level kesulitan dan penghapusan kartu tukar.</p>
+                </div>
+
+                <div class="patch-item">
+                    <div class="patch-code">03 // MULTIPLAYER</div>
+                    <h3>Online Room & Hotspot</h3>
+                    <p>Mabar jarak jauh pakai kode room privat atau koneksi langsung lewat tethering Wi-Fi lokal tanpa internet.</p>
+                </div>
+
+                <div class="patch-item">
+                    <div class="patch-code">04 // ARCADE SYSTEM</div>
+                    <h3>Misi Harian & Chaos Roulette</h3>
+                    <p>Selesaikan misi untuk kumpulkan koin, buka skin kartu baru, dan hadapi event acak Bom Waktu serta Perisai.</p>
+                </div>
+            </div>
+
+            <div class="note-bar">
+                <strong>INFO INSTALASI:</strong> File <code>No.Mercy.apk</code> di-hosting langsung via GitHub Releases. Jika muncul peringatan keamanan saat memasang, aktifkan izin <em>"Instal dari Sumber Tidak Dikenal"</em> di pengaturan Android.
+            </div>
+        </section>
+    </div>
+
+    <script>
+        let isDark = false;
+
+        function flipWorld() {
+            isDark = !isDark;
+            document.body.classList.toggle('dark-side', isDark);
+
+            document.getElementById('modeBadge').textContent = isDark ? 'MODE: SISI GELAP' : 'MODE: SISI TERANG';
+            document.getElementById('deckState').textContent = isDark ? 'DARK_SIDE' : 'LIGHT_SIDE';
+
+            document.getElementById('c1Val').textContent = isDark ? '+10' : '+4';
+            document.getElementById('c1Sub').textContent = isDark ? 'BRUTAL DRAW' : 'TUMPUK KARTU';
+
+            document.getElementById('c2Val').textContent = isDark ? '+6' : '+2';
+            document.getElementById('c2Sub').textContent = isDark ? 'HEAVY PENALTY' : 'AMBIL KARTU';
+
+            document.getElementById('c4Val').textContent = isDark ? 'SKIP ALL' : 'SKIP';
+            document.getElementById('c4Sub').textContent = isDark ? 'MAIN LAGI' : 'LEWATI GILIRAN';
+        }
+
+        function sharePage() {
+            const data = {
+                title: "UNO: Show 'Em No Mercy v2.0",
+                text: "Main UNO Show 'Em No Mercy v2.0 Edisi Flip di Android! Download APK-nya:",
+                url: "https://farihfadd-ux.github.io/uno-no-mercy/"
+            };
+
+            if (navigator.share) {
+                navigator.share(data).catch(() => {});
+            } else {
+                navigator.clipboard.writeText(data.url);
+                const el = document.getElementById('shareLabel');
+                el.textContent = 'LINK COPIED!';
+                setTimeout(() => { el.textContent = 'SHARE LINK'; }, 2000);
+            }
+        }
+    </script>
+
+</body>
+</html>
